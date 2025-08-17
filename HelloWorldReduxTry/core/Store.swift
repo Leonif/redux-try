@@ -17,6 +17,14 @@ final class Store: ObservableObject {
     }
     
     func dispatch(_ action: Action) {
-        self.state = reducer(state, action)
+        DispatchQueue.main.async { [unowned self] in
+            self.state = reducer(state, action)
+        }
+    }
+    
+    func dispatch(_ thunk: Thunk) {
+        Task {
+            await thunk.execute(dispatch: dispatch)
+        }
     }
 }

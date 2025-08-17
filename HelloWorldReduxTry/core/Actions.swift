@@ -9,8 +9,3 @@
 protocol Action {
     
 }
-
-enum HelloWorldAction: Action {
-    case generateRandomText
-    case setText(String)
-}

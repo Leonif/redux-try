@@ -1,5 +1,5 @@
 //
-//  ContentView.swift
+//  HelloWorldView.swift
 //  HelloWorldReduxTry
 //
 //  Created by LEONID NIFANTIJEV on 17.08.2025.
@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct HelloWorldView: View {
     
     @ObservedObject private var store: Store = .init(reducer: rootReducer)
     
@@ -16,9 +16,13 @@ struct ContentView: View {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text(store.state.helloWorld.text)
+            if store.state.helloWorld.isLoading {
+                ProgressView("Loading ...")
+            } else {
+                Text(store.state.helloWorld.text)
+            }
             Button(action: {
-                store.dispatch(HelloWorldAction.generateRandomText)
+                store.dispatch(GenerateRandomTextThunk())
             }, label: {
                 Text("generate")
             })
@@ -28,5 +32,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    HelloWorldView()
 }

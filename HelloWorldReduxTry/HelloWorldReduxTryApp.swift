@@ -11,7 +11,7 @@ import SwiftUI
 struct HelloWorldReduxTryApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HelloWorldView()
         }
     }
 }
