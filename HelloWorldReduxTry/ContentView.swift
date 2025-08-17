@@ -9,15 +9,17 @@ import SwiftUI
 
 struct ContentView: View {
     
-    @StateObject private var vm = HelloWorldViewModel()
+    @ObservedObject private var store: Store = .init(reducer: rootReducer)
     
     var body: some View {
         VStack {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text(vm.text)
-            Button(action: vm.tapped, label: {
+            Text(store.state.helloWorld.text)
+            Button(action: {
+                store.dispatch(HelloWorldAction.generateRandomText)
+            }, label: {
                 Text("generate")
             })
         }
