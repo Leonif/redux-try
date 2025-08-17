@@ -8,12 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    
+    @StateObject private var vm = HelloWorldViewModel()
+    
     var body: some View {
         VStack {
             Image(systemName: "globe")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            Text(vm.text)
+            Button(action: vm.tapped, label: {
+                Text("generate")
+            })
         }
         .padding()
     }
